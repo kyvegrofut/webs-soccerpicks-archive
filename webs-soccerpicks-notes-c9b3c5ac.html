@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>竞猜足球 · 轻量导航 | webs-soccerpicks.com</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #f7f9fc;
+      color: #1f2a3a;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* 窄正文宽度 */
+    .container {
+      max-width: 700px;
+      width: 90%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* 顶部导航 */
+    nav {
+      background: #ffffff;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(2px);
+    }
+    nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-weight: 550;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      color: #0b1b2f;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #2f4057;
+      font-size: 0.95rem;
+      padding: 0.2rem 0;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .nav-links a:hover {
+      border-bottom-color: #2563eb;
+      color: #1e3a8a;
+    }
+    @media (max-width: 520px) {
+      .nav-links { gap: 1rem; }
+      .nav-links a { font-size: 0.85rem; }
+    }
+
+    /* hero 区 — 简洁、信息型 */
+    .hero {
+      padding: 4.5rem 0 2.5rem 0;
+      border-bottom: 1px solid #eef2f6;
+    }
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: #0f1c2e;
+      margin-bottom: 1.2rem;
+    }
+    .hero p {
+      font-size: 1.05rem;
+      color: #2b3b52;
+      max-width: 600px;
+    }
+
+    /* 核心介绍（一句话+链接嵌入） */
+    .intro-block {
+      padding: 2.2rem 0 1.8rem 0;
+      border-bottom: 1px solid #eef2f6;
+    }
+    .intro-block p {
+      font-size: 1.02rem;
+      margin-bottom: 0.8rem;
+    }
+    .intro-block a {
+      color: #2563eb;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      font-weight: 500;
+    }
+    .intro-block a:hover {
+      color: #0f3b8c;
+    }
+    .intro-note {
+      display: inline-block;
+      background: #eef3fa;
+      padding: 0.1rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      color: #1f344b;
+      margin-top: 0.5rem;
+    }
+
+    /* 三个场景模块 — 水平卡片 */
+    .scenes {
+      padding: 3rem 0 2rem 0;
+      border-bottom: 1px solid #eef2f6;
+    }
+    .scenes h2 {
+      font-size: 1.5rem;
+      font-weight: 500;
+      margin-bottom: 1.8rem;
+      letter-spacing: -0.01em;
+    }
+    .scene-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem 2rem;
+    }
+    .scene-card {
+      flex: 1 1 180px;
+      min-width: 160px;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 1.6rem 1.4rem 1.8rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02), 0 1px 3px rgba(0,0,0,0.04);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .scene-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px -6px rgba(0, 0, 0, 0.06);
+    }
+    .scene-card h3 {
+      font-weight: 500;
+      font-size: 1.1rem;
+      margin-bottom: 0.6rem;
+      color: #0e1f32;
+    }
+    .scene-card p {
+      font-size: 0.92rem;
+      color: #3e5068;
+      line-height: 1.5;
+    }
+
+    /* 常见说明 (FAQ 摘要) */
+    .faq-summary {
+      padding: 2.8rem 0 2rem 0;
+      border-bottom: 1px solid #eef2f6;
+    }
+    .faq-summary h2 {
+      font-size: 1.4rem;
+      font-weight: 500;
+      margin-bottom: 1.4rem;
+    }
+    .faq-item {
+      margin-bottom: 1.2rem;
+    }
+    .faq-item strong {
+      font-weight: 550;
+      color: #142439;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+    .faq-item p {
+      font-size: 0.95rem;
+      color: #30435c;
+      margin-left: 0.2rem;
+    }
+
+    /* 底部 */
+    footer {
+      margin-top: auto;
+      padding: 2rem 0 2.5rem 0;
+      font-size: 0.88rem;
+      color: #4b5f79;
+      border-top: 1px solid #e2e8f0;
+    }
+    footer .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    footer a {
+      color: #2563eb;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+    footer a:hover {
+      border-bottom-color: #2563eb;
+    }
+
+    /* 响应式微调 */
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 1.8rem; }
+      .scene-card { min-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <span class="logo">⚽ 竞猜足球</span>
+    <ul class="nav-links">
+      <li><a href="#scenes">场景</a></li>
+      <li><a href="#faq">说明</a></li>
+      <li><a href="https://webs-soccerpicks.com">竞猜足球</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <!-- hero 区 -->
+  <section class="hero container">
+    <h1>日常查询 · 对照 · 延伸阅读</h1>
+    <p>围绕竞猜足球的信息聚合，提供比赛数据索引、赛前对照与基础解读，便于快速浏览和参考。</p>
+  </section>
+
+  <!-- 核心介绍 + 链接自然嵌入 -->
+  <section class="intro-block container">
+    <p>
+      对于关注赛前动态的爱好者，<a href="https://webs-soccerpicks.com">竞猜足球</a>是一个轻量信息起点。
+      其内容以赛程、基本面统计与球队近况为主，适合在做功课阶段快速获取对照素材。
+    </p>
+    <p>
+      页面布局偏向结构化，常见模块包括联赛积分走势、交锋记录、球员状态摘要，可辅助形成个人判断框架。
+    </p>
+    <span class="intro-note">切入角度：从日常查询、对照和延伸阅读展开</span>
+  </section>
+
+  <!-- 三个场景模块 -->
+  <section id="scenes" class="scenes container">
+    <h2>常见使用场景</h2>
+    <div class="scene-grid">
+      <div class="scene-card">
+        <h3>赛前信息检索</h3>
+        <p>快速查看对阵双方近五场战绩、平均进球与失球数据，减少多标签切换的负担。</p>
+      </div>
+      <div class="scene-card">
+        <h3>数据横向对照</h3>
+        <p>将联赛排名、主客场差异、伤停提示并列呈现，便于在同一视口内做对比。</p>
+      </div>
+      <div class="scene-card">
+        <h3>延伸阅读索引</h3>
+        <p>通过内置链接跳转至详细统计页面或外部参考源，适合希望深挖的浏览者。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常见说明 (FAQs 摘要) -->
+  <section id="faq" class="faq-summary container">
+    <h2>关于该平台的常见说明</h2>
+    <div class="faq-item">
+      <strong>数据更新节奏？</strong>
+      <p>通常于赛前 24–48 小时完成基础数据同步，比赛日当天会补充首发与临场变动信息。</p>
+    </div>
+    <div class="faq-item">
+      <strong>是否提供预测结论？</strong>
+      <p>不。页面以客观数据呈现为主，不包含预测评分或倾向性建议，浏览者需自行解读。</p>
+    </div>
+    <div class="faq-item">
+      <strong>移动端浏览体验如何？</strong>
+      <p>采用响应式布局，窄屏下卡片纵向排列，核心表格支持横向滑动，基础功能完整。</p>
+    </div>
+    <div class="faq-item">
+      <strong>内容局限说明</strong>
+      <p>联赛覆盖以欧洲主流联赛为主，次级联赛及杯赛数据可能存在延迟，建议交叉核对。</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <span>© 内容仅供参考 · 数据源自公开统计</span>
+    <span><a href="https://webs-soccerpicks.com">竞猜足球</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
