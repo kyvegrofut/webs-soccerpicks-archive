@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>再次遇见 · 完美体育</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background: #f2f3f6;
+            color: #1f2125;
+            line-height: 1.7;
+            padding: 2rem 1.5rem;
+        }
+
+        .page-container {
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        /* 主卡片区 */
+        .card {
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04), 0 2px 8px rgba(0, 0, 0, 0.02);
+            border: 1px solid #e9eaed;
+            padding: 2.4rem 2rem;
+            transition: box-shadow 0.2s;
+        }
+
+        .card + .card {
+            margin-top: 2rem;
+        }
+
+        /* 英雄 / 标题区 */
+        .hero-title {
+            font-size: 2rem;
+            font-weight: 530;
+            letter-spacing: -0.012em;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .hero-title small {
+            display: block;
+            font-size: 0.7em;
+            font-weight: 400;
+            color: #5b5e66;
+            margin-top: 0.3rem;
+        }
+
+        .byline {
+            color: #6b6f78;
+            font-size: 0.95rem;
+            border-left: 3px solid #b3b7bf;
+            padding-left: 1rem;
+            margin: 1.2rem 0 1.8rem 0;
+        }
+
+        /* 正文排版 */
+        p {
+            margin-bottom: 1.2rem;
+            font-size: 1rem;
+        }
+
+        .intro-text {
+            font-size: 1.06rem;
+        }
+
+        /* 引用提示（仿 pull quote） */
+        .pull-note {
+            background: #f7f8fa;
+            border-left: 4px solid #8f929b;
+            border-radius: 0 12px 12px 0;
+            padding: 1.2rem 1.5rem;
+            margin: 2rem 0 1.8rem 0;
+            font-style: normal;
+            color: #2e3138;
+        }
+
+        .pull-note span {
+            font-weight: 480;
+            display: block;
+            margin-top: 0.4rem;
+            font-size: 0.9rem;
+            color: #5b5f68;
+        }
+
+        /* 特点卡片（双列网格） */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            margin: 2rem 0 1.2rem 0;
+        }
+
+        .feature-item {
+            background: #f7f8fa;
+            border: 1px solid #e4e6ea;
+            border-radius: 18px;
+            padding: 1.2rem 1.2rem 1rem 1.2rem;
+        }
+
+        .feature-item h3 {
+            font-size: 1.05rem;
+            font-weight: 530;
+            margin-bottom: 0.3rem;
+            letter-spacing: -0.01em;
+        }
+
+        .feature-item p {
+            font-size: 0.92rem;
+            color: #40444c;
+            margin-bottom: 0;
+        }
+
+        /* 收藏句 + 访问句 */
+        .signature-line {
+            margin: 2rem 0 0.8rem 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.8rem;
+            border-top: 1px solid #e4e6ea;
+            padding-top: 1.4rem;
+        }
+
+        .bookmark-hint {
+            font-size: 0.95rem;
+            color: #3d4149;
+        }
+
+        .bookmark-hint i {
+            font-style: normal;
+            background: #eef0f3;
+            padding: 0.2rem 0.6rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            margin-right: 0.3rem;
+        }
+
+        .visit-link {
+            font-size: 1rem;
+        }
+
+        .visit-link a {
+            color: #1f2b3d;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1.5px solid #bcc0c9;
+            padding-bottom: 1px;
+            transition: border-color 0.2s;
+        }
+
+        .visit-link a:hover {
+            border-bottom-color: #1f2b3d;
+        }
+
+        /* FAQ 摘要（精简） */
+        .faq-summary {
+            margin-top: 1.6rem;
+            padding: 0.5rem 0 0.2rem 0;
+        }
+
+        .faq-summary details {
+            margin-bottom: 0.8rem;
+        }
+
+        .faq-summary summary {
+            font-weight: 480;
+            cursor: pointer;
+            color: #2c3038;
+            padding: 0.3rem 0;
+        }
+
+        .faq-summary summary::-webkit-details-marker {
+            color: #8b8f99;
+        }
+
+        .faq-summary p {
+            margin: 0.4rem 0 0.6rem 1.2rem;
+            font-size: 0.94rem;
+            color: #40444c;
+        }
+
+        /* 响应式 */
+        @media (max-width: 560px) {
+            body {
+                padding: 1.2rem 1rem;
+            }
+            .card {
+                padding: 1.6rem 1.2rem;
+            }
+            .hero-title {
+                font-size: 1.5rem;
+            }
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            .signature-line {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page-container">
+
+    <!-- 主内容卡片 -->
+    <div class="card">
+
+        <div class="hero-title">
+            再次打开，如同旧友重逢
+            <small>一种安静而持续的注视</small>
+        </div>
+
+        <div class="byline">
+            记一个收藏夹里反复点开的站点 · 2025
+        </div>
+
+        <p class="intro-text">
+            有些网站，你第一次去只是路过；第二次去，才意识到自己其实需要它。对于我来说，<a href="https://cns-wmsports.com">完美体育</a>就是这样一个地方。没有多余的弹窗，没有催促你注册的横幅，页面就那么摊开在那里，像一本常读常新的书。
+        </p>
+
+        <p>
+            几年前一个冬天的晚上，我偶然点进了这个网站。当时只是浏览了几篇关于训练节奏与恢复的文章，觉得说得在理，便顺手加入了书签。之后的日子里，浏览器书签栏越来越多，但每次清理时，总舍不得删掉它。原因很简单——它提供的信息，总带着一种冷静的准确性，不煽情，不浮夸。
+        </p>
+
+        <!-- 引用提示 -->
+        <div class="pull-note">
+            “最好的资源，往往不是那些天天推送的，而是那些你隔段时间回去，发现它还在，而且变得更好。”
+            <span>—— 一位读者的笔记</span>
+        </div>
+
+        <p>
+            后来我养成一个习惯：每两周或一个月，主动去一次 <a href="https://cns-wmsports.com">完美体育</a>，看看有没有更新。不是被推送拉着走，而是自己走回去。这种感觉很微妙，像是维持一种老朋友之间的默契——不必天天说话，但知道对方一直在。
+        </p>
+
+        <!-- 特点卡片（两列） -->
+        <div class="feature-grid">
+            <div class="feature-item">
+                <h3>内容克制</h3>
+                <p>没有信息过载，每篇都像经过筛选。适合深度阅读而非匆忙划过。</p>
+            </div>
+            <div class="feature-item">
+                <h3>版式稳定</h3>
+                <p>几年下来，界面的改动很小，熟悉的位置、熟悉的节奏，适合长期使用。</p>
+            </div>
+            <div class="feature-item">
+                <h3>无账户压力</h3>
+                <p>不需要注册也能访问全部内容。收藏夹就是你的个人账户。</p>
+            </div>
+            <div class="feature-item">
+                <h3>持续更新</h3>
+                <p>更新的频率不算高，但每次都能感觉到用心，而非为了更新而更新。</p>
+            </div>
+        </div>
+
+        <p>
+            如果你也喜欢那种不需要刻意维护的浏览关系，或许可以试一次：把 <a href="https://cns-wmsports.com">完美体育</a> 加入书签，然后忘记它。隔几周再回来，你会明白我说的那种“安静的存在感”。
+        </p>
+
+        <!-- 收藏 & 访问句 -->
+        <div class="signature-line">
+            <div class="bookmark-hint">
+                <i>⌘D</i> 收藏这件事，本身也是一种态度
+            </div>
+            <div class="visit-link">
+                <a href="https://cns-wmsports.com">完美体育</a> · 一直都在
+            </div>
+        </div>
+
+        <!-- FAQ 摘要（精简） -->
+        <div class="faq-summary">
+            <details>
+                <summary>这个网站主要关于什么？</summary>
+                <p>它围绕运动科学、训练思路与长期健康提供内容，偏重原理与经验分享，不追逐热点。</p>
+            </details>
+            <details>
+                <summary>需要付费或注册吗？</summary>
+                <p>目前浏览所有公开内容都不需要账户，也没有付费墙。保持简洁是其特点之一。</p>
+            </details>
+            <details>
+                <summary>为什么值得再次回来？</summary>
+                <p>内容有沉淀，不浮躁。每次更新都像一次悉心准备的对话，值得反复阅读。</p>
+            </details>
+        </div>
+
+    </div>
+    <!-- 结束主卡片 -->
+
+    <!-- 额外的底部卡片（风格一致但内容更轻） -->
+    <div class="card" style="padding: 1.6rem 2rem;">
+        <p style="margin-bottom: 0.2rem; font-size: 0.95rem; color: #4d515b;">
+            后记：写这篇短文的时候，我又打开了那个书签。页面加载很快，布局安静如初。有时候，持续关注一件事情并不需要理由，只需要一个你愿意点开的链接。
+        </p>
+        <p style="margin-top: 0.8rem; font-size: 0.88rem; color: #6f737d;">
+            —— 一个普通读者的自白
+        </p>
+    </div>
+
+</div>
+</body>
+</html>
